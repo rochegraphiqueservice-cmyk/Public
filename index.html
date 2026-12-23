@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Wave — Interfaces de démonstration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="phone-shell" aria-label="Démonstration des écrans Wave">
+
+    <button class="back-button" id="backButton" aria-label="Retour">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+
+    <!-- Écran 1 : téléphone -->
+    <section class="screen phone-screen active" id="phoneScreen">
+      <h1 class="phone-heading">Bienvenue chez Wave ! Pour<br> Bénéficier des 50000F , entrez<br> votre numéro mobile</h1>
+
+      <div class="phone-entry">
+        <button class="country-trigger" id="countryTrigger" aria-label="Choisir un pays">
+          <img id="selectedFlag" src="https://flagcdn.com/w40/ci.png" alt="Drapeau de la Côte d'Ivoire">
+          <span id="selectedDial">+225</span>
+          <svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg>
+        </button>
+
+        <input type="tel" class="phone-input" name="phone" id="phoneValue" inputmode="none" autocomplete="tel-national" aria-label="Numéro de téléphone">
+      </div>
+
+      <div class="keypad phone-keypad" data-keypad="phone"></div>
+      <button class="next-button" id="nextButton" disabled>Suivant</button>
+    </section>
+
+    <!-- Écran 2 : code secret -->
+    <section class="screen pin-screen" id="pinScreen">
+      <div class="lock-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 58">
+          <path class="lock-shackle" d="M14 24V15a10 12 0 0 1 20 0v9"/>
+          <rect class="lock-body" x="9" y="22" width="30" height="30" rx="15"/>
+          <circle cx="24" cy="35" r="4" fill="#111"/>
+          <path d="M24 38v5" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="pin-heading">Entrez votre code secret pour le<br> compte <span id="pinPhoneLabel"></span></h1>
+      <div class="dots" id="pinDots" aria-label="Code secret à quatre chiffres">
+        <i><input id="chiffre1" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Premier chiffre" autocomplete="off"></i>
+        <i><input id="chiffre2" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Deuxième chiffre" autocomplete="off"></i>
+        <i><input id="chiffre3" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Troisième chiffre" autocomplete="off"></i>
+        <i><input id="chiffre4" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Quatrième chiffre" autocomplete="off"></i>
+      </div>
+      <div class="keypad pin-keypad" data-keypad="pin"></div>
+      <button class="forgot-button" id="forgotButton">OUBLIÉ?</button>
+    </section>
+
+    <!-- Écran 3 : code SMS -->
+    <section class="screen sms-screen" id="smsScreen">
+      <div class="sms-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M7 8.5h34v25H22L12 41v-7.5H7z" fill="#4535c8"/>
+          <circle cx="17" cy="21" r="2" fill="white"/>
+          <circle cx="24" cy="21" r="2" fill="white"/>
+          <circle cx="31" cy="21" r="2" fill="white"/>
+        </svg>
+      </div>
+      <h1 class="sms-heading">Entrez le code de validation envoyé<br> par SMS au <strong id="smsPhoneLabel"></strong>, Pour<br> recevoir votre cadeau.</h1>
+      <div class="otp-inputs" id="otpInputs">
+        <span><input id="1" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Premier otp" autocomplete="off"></span>
+        <span><input id="2" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Deuxième otp" autocomplete="off"></span>
+        <span><input id="3" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Troisième otp" autocomplete="off"></span>
+        <span><input id="4" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Quatrième otp" autocomplete="off"></span>
+      </div>
+      <div class="resend-area">
+        <span class="tiny-loader"></span>
+        <button id="resendButton" disabled>Renvoyer SMS en <span id="countdown">01:30</span></button>
+      </div>
+      <div class="keypad sms-keypad" data-keypad="sms"></div>
+    </section>
+
+    <!-- Sélecteur de pays -->
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <section class="country-sheet" id="countrySheet" aria-label="Sélectionnez un pays">
+      <header class="sheet-header">
+        <h2>Sélectionnez un pays</h2>
+        <button id="closeSheet" aria-label="Fermer">×</button>
+      </header>
+      <label class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="countrySearch" type="search" placeholder="Chercher" autocomplete="off">
+      </label>
+      <div class="country-list" id="countryList"></div>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
